@@ -1,6 +1,6 @@
-# iflytek-csb-toolkit
+# iflytek-csb-toolkit — 科大讯飞「畅言课堂管家」屏幕监控解除 / 本地公告条
 
-针对科大讯飞「畅言课堂管家」（CSB Client / CSB_Client）的 Windows 本地工具合集，插 U 盘即用、不依赖安装：
+针对科大讯飞一体机 / 学校机房电脑上的「畅言课堂管家」（CSB Client / CSB_Client）的 Windows 本地工具合集，插 U 盘即用、不依赖安装：
 
 - **CSB 屏幕监控开关**：一键关闭 / 恢复「定时截屏 + VNC 实时看屏 + 日志包上传」，带备份与可逆还原。
 - **本地公告条**：在屏幕顶部 / 中间 / 底部显示滚动公告（半透明背景 + 纯白文字，纯本机叠加层）。
@@ -141,6 +141,30 @@ iflytek-csb-toolkit/
 ```
 
 首次运行屏幕监控脚本后会生成 `CSB屏幕监控\state\`（`log.txt`、`journal.json`、原始配置备份），**不要删**，还原时要用。
+
+## 常见问题（FAQ）
+
+**Q：科大讯飞一体机的屏幕控制 / 畅言课堂管家屏幕监控怎么解除？**
+
+A：在目标电脑上用管理员身份运行 `CSB屏幕监控\CSB屏幕监控开关.cmd`，输入 `Y` 即可关闭并锁死：定时截屏（`screenShotSwitch=0`）、VNC 实时看屏（服务 `csbtvnserver`、`CSB_TvnServer.exe`、`AssistVStream.exe`）和日志包上传（`CSB_QITools.exe`）。输入 `N` 按备份还原。详见[模块一](#模块一csb-屏幕监控开关)与 [CSB屏幕监控/README.md](CSB屏幕监控/README.md)。
+
+**Q：怎么关闭畅言课堂管家的实时看屏 / 定时截屏 / 日志上传？**
+
+A：同上，三个功能由同一个脚本一起开关，也可以只 `-DryRun` 预览不改动。`5900-5909` 端口、`screenshot` 目录、`D:\UsrReportLog` 都会随之处理。
+
+**Q：学校电脑上的电子公告栏 / 告示栏可以自己显示文字吗？**
+
+A：`公告条\` 里的脚本用本机置顶窗口显示滚动公告（文字纯白、背景半透明、按 `Esc` 关闭）。它只是本机屏幕叠加层，**不接入、不修改学校的公告通道**。
+
+**Q：为什么在搜索引擎里搜不到这个项目？**
+
+A：GitHub 仓库只按名称、简介、Topics 和 README 建立索引，新仓库被 Bing / Google 收录通常要几天到几周。直接搜仓库名 `iflytek-csb-toolkit` 或「畅言课堂管家 屏幕监控」即可在 GitHub 内找到（搜索时加 `in:readme` 或 `in:description` 更准）。
+
+## 关键词
+
+中文：科大讯飞、讯飞、一体机、畅言课堂管家、屏幕监控、实时看屏、定时截屏、VNC、日志包上传、解除、关闭、恢复、公告条、电子公告栏、滚动公告、学校电脑。
+
+English: iFlytek, Changyan, CSB Client, CSB_Client, classroom manager, screen monitor, disable, uninstall, notice bar, Windows, PowerShell.
 
 ## 免责声明
 
