@@ -1,0 +1,6 @@
+# 运行时生成的还原记录、日志与配置备份
+**/state/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
